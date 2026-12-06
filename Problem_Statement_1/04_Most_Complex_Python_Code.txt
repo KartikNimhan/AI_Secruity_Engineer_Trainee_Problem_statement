@@ -1,0 +1,9 @@
+Most complex Python code I’ve written
+
+I built the multi-agent orchestrator for AegisAI, an enterprise GenAI operations copilot.
+It routes requests to specialist agents, runs independent tasks concurrently with asyncio, and 
+combines their results. It enforces workflow timeouts, retries transient failures, and returns partial
+results when a specialist fails.
+
+GitHub
+https://github.com/KartikNimhan/-AegisAI-Enterprise-GenAI-Operations-Copilot/blob/main/backend/app/multi_agent/orchestrator.py

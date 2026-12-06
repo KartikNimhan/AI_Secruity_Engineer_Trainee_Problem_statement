@@ -1,6 +1,6 @@
 """Task 1: fetch books from the Open Library Search API, store in SQLite, display them.
 
-Usage: python books_api_to_sqlite.py "search words" [limit]
+Usage: python 01_API_Data_Retrieval_and_Storage.py "search words" [limit]
 """
 import sqlite3
 import sys

@@ -1,0 +1,9 @@
+Problem Statement — Assignment 3
+
+Project I’m proud of
+https://github.com/KartikNimhan/-AegisAI-Enterprise-GenAI-Operations-Copilot
+
+Why it was hard
+I had to turn PDFs, DOCX files, and text documents into searchable chunks while preserving where each passage came from so the chatbot could cite it.
+I had to make vector search return relevant passages while enforcing document permissions and handling questions with too little supporting evidence.
+I had to coordinate specialist agents running in parallel, handle timeouts and retries, and combine partial results when an agent failed.

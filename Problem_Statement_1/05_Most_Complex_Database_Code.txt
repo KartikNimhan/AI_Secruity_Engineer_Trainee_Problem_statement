@@ -1,0 +1,9 @@
+Most complex database code I’ve written
+
+I built AegisAI’s vector search repository using PostgreSQL, pgvector, and async SQLAlchemy.
+The query joins documents, chunks, and embeddings, then ranks matching chunks by cosine distance. 
+It applies document permissions and filters by embedding model and version before selecting the top results, 
+so it ranks only authorized chunks with compatible embeddings.
+
+GitHub
+https://github.com/KartikNimhan/-AegisAI-Enterprise-GenAI-Operations-Copilot/blob/main/backend/app/db/repositories/chunk_embedding_repository.py

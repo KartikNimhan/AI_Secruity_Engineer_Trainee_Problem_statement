@@ -1,0 +1,30 @@
+Problem Statement — Assignment 2
+
+1. How would I rate myself in LLMs, Deep Learning, AI, and ML?
+
+LLMs — A (I can code independently)
+Deep Learning — A (I can code independently)
+AI — A (I can code independently)
+Machine Learning — A (I can code independently)
+
+2. What are the key architectural components of an LLM chatbot?
+
+I would start with a chat interface and a backend API. The interface sends messages and displays replies, while the backend authenticates users, validates requests, and coordinates each conversation turn. A conversation store keeps messages, and a prompt builder selects the relevant history and combines it with system instructions and the current question. A model gateway sends the prompt to the chosen LLM and handles provider errors and streaming.
+
+If the chatbot needs to answer questions about private documents, I would add retrieval-augmented generation (RAG). During ingestion, the system splits documents into chunks, generates embeddings, and stores the vectors alongside references to the source text. At question time, it retrieves relevant chunks the user is authorized to read and gives the LLM that text as evidence. The response can cite those sources or tell the user when the system lacks enough information. I would test retrieval quality and answer grounding and log request latency and errors.
+
+In my AegisAI project, I built a React interface backed by FastAPI and stored conversations in PostgreSQL. I used a provider-neutral model gateway backed by Groq and supported both regular and streamed responses. For document Q&A, I added ingestion for PDF, DOCX, TXT, and Markdown files, generated chunk embeddings locally with Sentence Transformers, and stored the vectors in PostgreSQL with pgvector. At query time, the backend embeds the question, retrieves permitted chunks using cosine distance, filters out low-similarity matches, and builds a prompt with source references. The RAG pipeline returns an insufficient-context response when retrieval finds no suitable evidence.
+
+AegisAI project
+https://github.com/KartikNimhan/-AegisAI-Enterprise-GenAI-Operations-Copilot
+
+3. What is a vector database, and which one would I choose?
+
+A vector database stores embeddings, which are numerical representations of data such as text or images. A query is converted into an embedding using the same model as the stored data. The database returns the nearest vectors using a measure such as cosine distance. In text search, this can match passages that express the same idea with different words. Metadata filters can narrow the search by fields such as department, document type, or access permissions.
+
+For an internal HR policy chatbot at a mid-sized company that already uses PostgreSQL, I would choose PostgreSQL with the pgvector extension. The chatbot would need to search policies by meaning while respecting employee access restrictions. pgvector would let me keep document chunks, embeddings, and access metadata in one database and use SQL joins to apply permission filters as part of the retrieval query. This also avoids adding a separate database service for the initial deployment.
+
+I would start with exact cosine-distance search to establish a baseline. If the number of chunks grew and query latency exceeded the target, I would benchmark an HNSW index against that baseline. I would measure both latency and recall on representative permission-filtered queries before deciding whether the speed gain justifies the approximate results.
+
+pgvector documentation
+https://github.com/pgvector/pgvector
